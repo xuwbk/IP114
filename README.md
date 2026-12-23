@@ -1,157 +1,83 @@
-<div align="center">
+# IP114 · IP 纯净度查询
 
-# AI Website Cloner Template
+IP114 是一个 IP 工具站，输入 IP 地址或域名，即可查询纯净度评分、所属主机商、ASN 与归属地，并提供一组常用的网络检测工具。
 
-### Clone any website with one command
+- 线上地址：https://ip114.tool.xuwbk.net
+- 备用地址：https://ip114.netlify.app
+- GitHub 仓库：https://github.com/xuwbk/IP114
 
-Give your AI coding agent a URL and watch it recreate the website as a clean Next.js app.
+## 功能
 
-**Best results with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) + Opus 5.5. Also supports Codex, Cursor, and OpenCode.**
+- **IP / 域名查询**：纯净度评分、归属地、运营商、ASN、经纬度、时区；留空可查本机出口 IP
+- **六来源 IP 对比**：从多个独立来源询问当前 IP，对比不同连接路径显示的地址是否一致
+- **批量查询**：每行一个 IP，最多 10 个，逐个查询并对比
+- **查询历史**：浏览器本地保存最近查询记录，可点选重查或清空
+- **WebRTC 泄漏检测**：检测浏览器 WebRTC 暴露的 IP，挂代理时可看真实 IP 是否泄漏
+- **子网计算器**：输入 CIDR，计算网络地址、广播地址、掩码、可用主机范围与主机数
+- **IPv4 / IPv6 双栈检测**：分别经 IPv4 / IPv6 端点检测出口地址，判断双栈支持情况
+- **DNS 泄漏检测**：触发唯一子域名解析，查看实际为你解析的 DNS 服务器
+- **网速测试**：经 Cloudflare 测速节点测下载 / 上传速度与延迟（会消耗一定流量）
+- **网站连通性检测**：浏览器侧逐个请求常用网站并计时，反映当前网络的实际可达情况
+- **Ping 延迟检测**：对目标域名连续请求 5 次计时（浏览器 HTTPS 延迟，非 ICMP Ping）
+- **DNS 记录查询**：经 Cloudflare DoH 查询域名的 A / AAAA / MX / TXT / NS 等记录
 
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate) [![Discord](https://img.shields.io/badge/Join_the_community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hrTSX5yTpB)
+> 说明：纯净度评分为启发式估算，仅供参考，不等同于权威风控数据；Ping 为 HTTPS 计时近似，包含 TLS 握手时间。
 
-[Quick Start](#quick-start) · [Watch Demo](#demo) · [Supported Platforms](#supported-platforms)
+## 技术栈
 
-<a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a> <a href="https://github.com/JCodesMore/ai-website-cloner-template"><img src="https://img.shields.io/github/stars/JCodesMore/ai-website-cloner-template?style=flat" alt="Stars" /></a> <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/badges/token-badge.json" alt="tokens" />
+- [Next.js](https://nextjs.org/)（App Router）+ React + TypeScript
+- Tailwind CSS
+- 部署：Netlify（连接 GitHub 仓库，推送自动部署）
 
-  <a href="https://trendshift.io/repositories/24302?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-24302" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/24302" alt="JCodesMore%2Fai-website-cloner-template | Trendshift" width="250" height="55" /></a> <a href="https://www.star-history.com/jcodesmore/ai-website-cloner-template/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template&amp;theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" /><img alt="Star History Global Rank" src="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" width="216" height="55" /></picture></a>
+## 本地运行
 
-</div>
+需要 Node.js 24 或更高版本。
 
----
-
-## Demo
-
-[![Watch the demo](docs/design-references/comparison.png)](https://youtu.be/O669pVZ_qr0)
-
-> Click the image above to watch the full demo on YouTube.
-
-## Quick Start
-
-### 1. Set up your project
-
-**Recommended: ask your agent.** Paste this into Codex, Claude Code, or your coding agent:
-
-```text
-Set up https://github.com/JCodesMore/ai-website-cloner-template
-as a standalone project in a new folder on my computer.
-Ask me where to put it. Clone the repository, remove its origin remote,
-install dependencies, and run npm run check. Leave it ready for me
-to clone a website.
+```powershell
+cd "E:\软件工具\ai-website-cloner-template"
+npm.cmd install --registry=https://registry.npmmirror.com
+npx.cmd next dev --webpack
 ```
 
-**Or create your own GitHub repository:**
+浏览器打开 http://localhost:3000 即可。
 
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate)
+> 注意：项目路径含中文时，Turbopack 原生绑定可能加载失败，请用上面的 `--webpack` 模式启动，不要用 `npm run dev`。PowerShell 执行策略禁止运行脚本时，npm / npx 需带 `.cmd` 后缀。
 
-Give it a name and click **Create repository**. Then give your agent the new repository's link and ask it to clone it onto your computer, install dependencies, and run `npm run check`.
+常用命令：
 
-### 2. Clone a website
+| 命令 | 说明 |
+| --- | --- |
+| `npx.cmd next dev --webpack` | 本地开发 |
+| `npm.cmd run build` | 生产构建 |
+| `npm.cmd run check` | lint + 类型检查 + 构建 |
 
-Open the project in your agent with browser access enabled. In Claude Code or Cursor, run:
+## 部署
 
-```text
-/clone-website https://example.com
+本站部署在 Netlify，连接 GitHub 仓库 `xuwbk/IP114` 的 `main` 分支：
+
+- Build command：`next build`
+- Publish directory：`.next`
+- 推送到 `main` 后 Netlify 自动重新构建部署，几分钟后线上更新
+
+日常修改流程：
+
+```powershell
+git add .
+git commit -m "修改说明"
+git push
 ```
 
-Replace the URL with the website you want to recreate. Once it's built, ask your agent for any changes you want.
+## 域名
 
-## Supported Platforms
+- 主域名：`ip114.tool.xuwbk.net`（Netlify Primary domain）
+- DNS 在 Cloudflare：CNAME 记录 `ip114.tool` → `ip114.netlify.app`，代理状态为「仅 DNS」（灰云，不开橙云代理，避免与 Netlify 证书冲突）
+- HTTPS 证书由 Netlify 自动签发
 
-| Agent                                                         | Status                     |
-| ------------------------------------------------------------- | -------------------------- |
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | **Recommended** — Opus 5.5 |
-| [Codex CLI](https://github.com/openai/codex)                  | Supported                  |
-| [OpenCode](https://opencode.ai/)                              | Supported                  |
-| [Cursor](https://cursor.com/)                                 | Supported                  |
+## 贡献与安全
 
-## Prerequisites
+- 参与贡献请看 [CONTRIBUTING.md](CONTRIBUTING.md)
+- 安全问题请看 [SECURITY.md](SECURITY.md)
 
-- [Node.js](https://nodejs.org/) 24+
-- An AI coding agent (see [Supported Platforms](#supported-platforms))
+## 许可证
 
-## Tech Stack
-
-- **Next.js 16** — App Router, React 19, TypeScript strict
-- **shadcn/ui** — Base UI primitives + Tailwind CSS v4
-- **Tailwind CSS v4** — oklch design tokens
-- **Lucide React** — default icons (replaced by extracted SVGs during cloning)
-
-## How It Works
-
-The `/clone-website` skill follows four steps:
-
-1. **Map** — map source URLs to local routes and preserve existing work.
-2. **Observe** — inspect desktop/mobile pages, extract real assets and fonts, and exercise alternate states.
-3. **Build** — implement editable components and working interactions; delegate independent sections when useful.
-4. **Compare** — review source and local pages at matched sizes/states, repair visible differences, and run the production check.
-
-Framer pages and animated sites have focused inspection guidance for responsive variants, media, sticky scenes, and scroll/time-driven motion. Direct HTTP or asset tools handle extraction where practical; browser comparisons establish appearance and behavior. Deliverables include route mappings, run instructions, comparison screenshots, and any remaining gaps.
-
-## Use Cases
-
-- **Platform migration** — rebuild a site you own from WordPress/Webflow/Squarespace into a modern Next.js codebase
-- **Lost source code** — your site is live but the repo is gone, the developer left, or the stack is legacy. Get the code back in a modern format
-- **Learning** — deconstruct how production sites achieve specific layouts, animations, and responsive behavior by working with real code
-
-## Not Intended For
-
-- **Phishing or impersonation** — this project must not be used for deceptive purposes, impersonation, or any activity that breaks the law.
-- **Passing off someone's design as your own** — logos, brand assets, and original copy belong to their owners.
-- **Violating terms of service** — some sites explicitly prohibit scraping or reproduction. Check first.
-
-## Project Structure
-
-```
-src/
-  app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    sites/<site>/   # Source-specific components and extracted SVGs
-  lib/utils.ts      # cn() utility
-  types/            # TypeScript interfaces
-  hooks/            # Custom React hooks
-public/
-  sites/<site>/     # Source-specific images, fonts, videos, and other assets
-docs/
-  research/<site>/  # Page brief, asset map, and inspection evidence
-  design-references/ # Screenshots
-.agents/skills/
-  clone-website/    # Canonical skill and inspection reference
-.claude/commands/
-  clone-website.md  # Thin Claude Code bridge
-AGENTS.md           # Agent instructions (single source of truth)
-CLAUDE.md           # Claude Code config (imports AGENTS.md)
-```
-
-## Commands
-
-```bash
-npm run dev    # Start dev server
-npm run build  # Production build
-npm run lint   # ESLint check
-npm run typecheck # TypeScript check
-npm run check  # Run lint + typecheck + build
-```
-
-### If using docker
-
-```bash
-docker compose up app --build # build and run the app
-docker compose up dev --build # run the app in dev mode on port 3001
-```
-
-## Agent Support
-
-The project keeps one portable Agent Skill at `.agents/skills/clone-website/`. Codex, Cursor, and OpenCode read it directly. Claude Code uses the small command bridge at `.claude/commands/clone-website.md` so `/clone-website` and its arguments continue to work without exposing a duplicate skill to the other agents.
-
-## Star History
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history-dark.svg" />
-  <img alt="Star History Chart" src="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history.svg" />
-</picture>
-
-## License
-
-MIT
+[MIT](LICENSE) © 2026 xuwbk

@@ -1,49 +1,53 @@
-# Contributing
+# 贡献指南
 
-Thanks for your interest in improving the **AI Website Cloner Template**! This guide covers how to contribute to the template itself.
+感谢你愿意为 IP114 出力。本项目是一个 IP 纯净度查询工具站（https://ip114.tool.xuwbk.net），仓库地址：https://github.com/xuwbk/IP114 。
 
-> **Note:** This repository is a *template*. If you just want to clone a website, don't open a PR here — click **Use this template** to make your own copy and work there (see the [README](README.md#quick-start)). Pull requests should improve the template: the `/clone-website` skill, support for the four documented agents, the scaffold, or the docs.
+## 开始之前
 
-## Ways to contribute
+- 先搜索已有 Issue，确认你的问题或想法还没有被提出
+- Bug 报告请附上复现步骤、浏览器版本和截图（如有）
+- 功能建议请说明使用场景，以及你期望的效果
 
-- **Improve the `/clone-website` skill** — sharper extraction, better prompts, new behaviors to detect
-- **Improve agent support** — fixes for Claude Code, Codex, Cursor, or OpenCode
-- **Fix bugs** in the Next.js scaffold
-- **Improve documentation** — the README, `AGENTS.md`, or the skill references
+## 本地开发
 
-Browse the [open issues](https://github.com/JCodesMore/ai-website-cloner-template/issues) for something to pick up. For substantial or potentially breaking changes, consider opening an issue first so we can align on the approach before significant work begins.
+需要 Node.js 24 或更高版本。
 
-## Development setup
-
-**Prerequisites:** [Node.js](https://nodejs.org/) 24+.
-
-```bash
-git clone https://github.com/YOUR-USERNAME/ai-website-cloner-template.git
-cd ai-website-cloner-template
-npm ci
+```powershell
+git clone https://github.com/xuwbk/IP114.git
+cd IP114
+npm.cmd install --registry=https://registry.npmmirror.com
+npx.cmd next dev --webpack
 ```
 
-Before opening a PR, make sure the project is green:
+浏览器打开 http://localhost:3000 。
 
-```bash
-npm run check   # lint + typecheck + build
-```
+> 项目路径含中文时请用 `--webpack` 模式启动（Turbopack 原生绑定可能加载失败）；PowerShell 下 npm / npx 需带 `.cmd` 后缀。macOS / Linux 下把 `npm.cmd` 换成 `npm`、`npx.cmd` 换成 `npx` 即可。
 
-## Source-of-truth files
+## 提交代码
 
-Project instructions live in `AGENTS.md`. The canonical cloning workflow lives in `.agents/skills/clone-website/` and is read directly by Codex, Cursor, and OpenCode. Claude Code enters through `.claude/commands/clone-website.md`, which must remain a thin bridge rather than a second workflow copy.
+1. Fork 本仓库，从 `main` 切出你的分支，分支名建议 `feat/功能名` 或 `fix/问题名`
+2. 修改代码，保持改动范围尽量小，一次 PR 只做一件事
+3. 提交前本地跑通检查：
 
-Edit the canonical skill and its references directly. There is no generation or synchronization step.
+   ```powershell
+   npm.cmd run check
+   ```
 
-## Submitting a pull request
+4. 提交信息写清做了什么，例如 `fix: 修复批量查询超过 10 个时的提示`、`feat: 新增 DNS 记录类型 CAA`
+5. 发起 Pull Request，说明改动内容、原因和验证方式
 
-1. **Fork** the repo and create a branch off `master` (e.g. `fix/skill-hover-extraction` or `docs/clarify-setup`).
-2. Make your focused change in the appropriate source-of-truth file.
-3. Run `npm run check` and make sure it passes.
-4. Write a clear commit message that describes the change. Prefixes such as `fix:`, `feat:`, or `docs:` are welcome but not required.
-5. Open a PR against `master`, fill out the PR template, and link a relevant issue when one exists (for example, `Closes #123`).
-6. Keep PRs focused — one logical change per PR is much easier to review and merge.
+## 代码约定
 
-## Questions
+- 使用 TypeScript，组件放在 `src/components/`，页面放在 `src/app/`
+- 界面文案以简体中文为主
+- 不要提交 `node_modules`、`.next`、本地环境文件和任何密钥 / Token
+- 新增外部 API 调用时，说明接口来源、免费限额和失败时的降级处理
+- 涉及用户 IP、查询历史等数据时，优先在浏览器本地处理，不上传服务器
 
-Ask in the [Discord community](https://discord.gg/hrTSX5yTpB) — happy to help you get started.
+## 部署说明
+
+合并到 `main` 后，Netlify 会自动构建并部署到 https://ip114.tool.xuwbk.net ，无需手动发布。请勿在 PR 中修改域名与 DNS 相关配置。
+
+## 行为准则
+
+友善、就事论事。讨论问题时对事不对人，维护者有权关闭与项目无关或不友善的 Issue / PR。

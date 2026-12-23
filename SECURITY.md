@@ -1,52 +1,34 @@
-# Security Policy
+# 安全政策
 
-## Supported versions
+## 支持范围
 
-This project is a template rather than a versioned library. Security fixes are
-applied to the latest version of the `master` branch.
+IP114 是持续部署的在线工具站（https://ip114.tool.xuwbk.net），安全修复只针对 `main` 分支的最新版本。旧版本、Fork 和第三方部署不在支持范围内。
 
-Projects created from this template do not receive fixes automatically. Their
-maintainers are responsible for reviewing relevant changes and updating their
-own copies.
+## 报告漏洞
 
-## Reporting a vulnerability
+如果你发现安全问题，**请不要公开提交 Issue**，也不要在公开渠道披露细节。
 
-Please do not disclose vulnerability details in a public issue, pull request,
-discussion, or Discord message.
+请通过 GitHub 仓库的私密渠道报告：
 
-Use GitHub's private
-[Report a vulnerability](https://github.com/JCodesMore/ai-website-cloner-template/security/advisories/new)
-form instead. Include, when available:
+- 打开 https://github.com/xuwbk/IP114/security ，使用「Report a vulnerability」私密报告功能
 
-- A clear description of the vulnerability and its potential impact
-- The affected files, dependencies, configuration, or commit
-- Steps to reproduce the issue or a minimal proof of concept
-- Any suggested mitigation or fix
+报告时请尽量包含：
 
-We will acknowledge the report as soon as practical, investigate it, and
-coordinate with you before any public disclosure.
+- 问题类型与影响范围
+- 复现步骤或概念验证（PoC）
+- 受影响的页面 / 接口地址
+- 你建议的修复方式（如有）
 
-If the private form is unavailable, you may use the
-[Discord community](https://discord.gg/hrTSX5yTpB) only to ask a maintainer for
-a private contact method. Do not post vulnerability details there.
+维护者确认收到后会尽快评估和修复，修复上线前请勿公开披露。
 
-## Scope
+## 我们的承诺
 
-Security reports may cover:
+- 不对善意报告漏洞的研究者采取法律行动
+- 修复完成后，如报告者愿意，会在更新说明中致谢
 
-- Code and dependencies shipped on the `master` branch
-- Helper scripts under `scripts/`
-- Repository configuration or defaults that could make generated projects
-  insecure
-- AI-agent instructions that introduce a concrete security vulnerability
+## 使用者须知
 
-Generated website code, third-party services, vulnerabilities in unrelated
-websites, and automated audit output without a demonstrated impact on this
-template are outside this project's security scope.
-
-## Responsible use
-
-This template is intended for authorized development, migration, recovery, and
-learning. See [Not Intended For](README.md#not-intended-for) for prohibited
-uses. Reports about abuse or copied content should not include sensitive
-security details in public channels.
+- 本站查询历史保存在浏览器本地（localStorage），不上传服务器；清除浏览器数据即可删除
+- IP 查询、DNS 查询、测速等功能会调用第三方公共接口（如 Cloudflare DoH、IP 查询 API），请求中会包含你查询的 IP / 域名，请勿查询敏感目标
+- 纯净度评分为启发式估算，仅供参考，不应作为封禁、风控等重要决策的唯一依据
+- 本站不要求注册账号，也不会索要密码、验证码或支付信息；如遇仿冒站点索要上述信息，请勿提供
